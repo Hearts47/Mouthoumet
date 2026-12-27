@@ -9,7 +9,7 @@ Projet de première année de BTS SIO (projet transversal des blocs 1, 2 et 3), 
 - `mentionsLegales.html` et `politiqueDeConfidentialite.html` : les pages légales.
 - `assets/JS/scripts.js` : menu mobile, bannière de cookies (choix mémorisé dans le navigateur), année automatique, bouton de retour en haut de page.
 - `assets/StyleSheets/styles.css` : quelques styles complémentaires à Tailwind.
-- `assets/images/` : les photographies et le logo utilisés par les pages.
+- `assets/images/` : les photographies et le logo utilisés par les pages. Les photographies sont des images libres de droit, choisies comme le demandait le sujet.
 - `assets/readme.md` : la documentation rédigée pendant le projet.
 - `Docs/` : le sujet de l'enseignant (`Sujet-Mouthoumet-enseignant.pdf`) et la grille d'analyse du site existant remplie pendant l'audit (`grille-analyse-site-actuel.ods`).
 
