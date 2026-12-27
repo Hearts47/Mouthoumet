@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contactez la mairie de Mouthoumet. Formulaire de contact sécurisé, coordonnées et horaires d'ouverture.">
+    <meta name="keywords" content="Mouthoumet, contact, mairie, formulaire, coordonnées">
+    <meta name="author" content="Mairie de Mouthoumet">
+
+    <title>Contact - Village de Mouthoumet | Site Officiel</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logoCorbieres.png">
+
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="assets/StyleSheets/styles.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#2563EB',
+                        'secondary': '#10B981',
+                        'accent': '#D97706',
+                        'neutral-dark': '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-50 font-sans antialiased">
+
+<!-- ========== HEADER ========== -->
+<header class="bg-white shadow-md sticky top-0 z-50">
+    <nav class="container mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+            <!-- Logo et titre -->
+            <div class="flex items-center gap-3">
+                <img src="assets/images/logoCorbieres.png" alt="Logo Mouthoumet" class="w-12 h-12 object-contain">
+                <div>
+                    <h1 class="text-xl font-bold text-neutral-dark">Mouthoumet</h1>
+                    <p class="text-xs text-gray-600">Village des Corbières</p>
+                </div>
+            </div>
+
+            <!-- Navigation desktop -->
+            <ul class="hidden md:flex gap-8 text-sm font-medium">
+                <li><a href="index.html" class="text-gray-700 hover:text-primary transition">Accueil</a></li>
+                <li><a href="vieLocale.html" class="text-gray-700 hover:text-primary transition">Vie locale</a></li>
+                <li><a href="actualites.html" class="text-gray-700 hover:text-primary transition">Actualités</a></li>
+                <li><a href="contact.html" class="text-primary border-b-2 border-primary pb-1">Contact</a></li>
+            </ul>
+
+            <!-- Bouton menu mobile -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none" aria-label="Menu mobile">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menu mobile -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+            <ul class="space-y-3 text-sm font-medium">
+                <li><a href="index.html" class="block text-gray-700 hover:text-primary">Accueil</a></li>
+                <li><a href="vieLocale.html" class="block text-gray-700 hover:text-primary">Vie locale</a></li>
+                <li><a href="actualites.html" class="block text-gray-700 hover:text-primary">Actualités</a></li>
+                <li><a href="contact.html" class="block text-primary">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="bg-gradient-to-r from-primary to-blue-700 text-white py-16">
+    <div class="container mx-auto px-4">
+        <!-- Fil d'Ariane -->
+        <nav class="text-sm mb-6 flex items-center gap-2 text-blue-100">
+            <a href="index.html" class="hover:text-white transition">Accueil</a>
+            <span>›</span>
+            <span class="text-white">Contact</span>
+        </nav>
+
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Nous contacter</h2>
+        <p class="text-lg text-blue-100 max-w-2xl">
+            Une question, une demande ? L'équipe municipale est à votre écoute.
+        </p>
+    </div>
+</section>
+
+<!-- ========== CONTENU PRINCIPAL ========== -->
+<main class="py-16">
+    <div class="container mx-auto px-4">
+        <div class="grid lg:grid-cols-3 gap-12">
+
+            <!-- ========== FORMULAIRE DE CONTACT ========== -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-neutral-dark mb-6">Envoyez-nous un message</h3>
+
+                    <form id="contact-form" class="space-y-6" novalidate>
+
+                        <!-- Nom et Prénom sur la même ligne (desktop) -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Nom (obligatoire) -->
+                            <div>
+                                <label for="nom" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Nom <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input
+                                            type="text"
+                                            id="nom"
+                                            name="nom"
+                                            required
+                                            minlength="2"
+                                            maxlength="50"
+                                            pattern="^[a-zA-ZÀ-ÿ\s\-']+$"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            placeholder="Dupont"
+                                    >
+                                    <span class="validation-icon absolute right-3 top-3 hidden"></span>
+                                </div>
+                                <p class="error-message text-red-500 text-xs mt-1 hidden"></p>
+                            </div>
+
+                            <!-- Prénom (facultatif) -->
+                            <div>
+                                <label for="prenom" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Prénom <span class="text-gray-400 text-xs">(facultatif)</span>
+                                </label>
+                                <div class="relative">
+                                    <input
+                                            type="text"
+                                            id="prenom"
+                                            name="prenom"
+                                            minlength="2"
+                                            maxlength="50"
+                                            pattern="^[a-zA-ZÀ-ÿ\s\-']+$"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            placeholder="Jean"
+                                    >
+                                    <span class="validation-icon absolute right-3 top-3 hidden"></span>
+                                </div>
+                                <p class="error-message text-red-500 text-xs mt-1 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Email et Téléphone -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <!-- Email (obligatoire) -->
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Email <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            required
+                                            pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            placeholder="jean.dupont@exemple.fr"
+                                    >
+                                    <span class="validation-icon absolute right-3 top-3 hidden"></span>
+                                </div>
+                                <p class="error-message text-red-500 text-xs mt-1 hidden"></p>
+                            </div>
+
+                            <!-- Téléphone (facultatif) -->
+                            <div>
+                                <label for="telephone" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Téléphone <span class="text-gray-400 text-xs">(facultatif)</span>
+                                </label>
+                                <div class="relative">
+                                    <input
+                                            type="tel"
+                                            id="telephone"
+                                            name="telephone"
+                                            pattern="^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$"
+                                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition"
+                                            placeholder="06 12 34 56 78"
+                                    >
+                                    <span class="validation-icon absolute right-3 top-3 hidden"></span>
+                                </div>
+                                <p class="error-message text-red-500 text-xs mt-1 hidden"></p>
+                            </div>
+                        </div>
+
+                        <!-- Objet (obligatoire) -->
+                        <div>
+                            <label for="objet" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Objet de votre demande <span class="text-red-500">*</span>
+                            </label>
+                            <select
+                                    id="objet"
+                                    name="objet"
+                                    required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition bg-white"
+                            >
+                                <option value="">Sélectionnez un objet</option>
+                                <option value="etat-civil">État civil</option>
+                                <option value="urbanisme">Urbanisme</option>
+                                <option value="service-public">Service public</option>
+                                <option value="vie-locale">Vie locale</option>
+                                <option value="environnement">Environnement</option>
+                                <option value="association">Association</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
+                            <p class="error-message text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+
+                        <!-- Message (obligatoire) -->
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Votre message <span class="text-red-500">*</span>
+                            </label>
+                            <textarea
+                                    id="message"
+                                    name="message"
+                                    rows="6"
+                                    required
+                                    minlength="10"
+                                    maxlength="1000"
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition resize-none"
+                                    placeholder="Décrivez votre demande..."
+                            ></textarea>
+                            <div class="flex justify-between items-center mt-1">
+                                <p class="error-message text-red-500 text-xs hidden"></p>
+                                <p class="text-xs text-gray-500"><span id="charCount">0</span> / 1000 caractères</p>
+                            </div>
+                        </div>
+
+                        <!-- Consentement RGPD (obligatoire) -->
+                        <div class="bg-blue-50 border-l-4 border-primary p-4 rounded-lg">
+                            <div class="flex items-start gap-3">
+                                <input
+                                        type="checkbox"
+                                        id="consent"
+                                        name="consent"
+                                        required
+                                        class="mt-1 w-5 h-5 text-primary border-gray-300 rounded focus:ring-2 focus:ring-primary"
+                                >
+                                <label for="consent" class="text-sm text-gray-700">
+                                    <span class="text-red-500">*</span> J'accepte que mes données personnelles soient traitées par la mairie de Mouthoumet dans le cadre de ma demande. Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données.
+                                    <a href="politiqueDeConfidentialite.html" class="text-primary underline font-semibold">En savoir plus</a>
+                                </label>
+                            </div>
+                            <p class="error-message text-red-500 text-xs mt-2 hidden"></p>
+                        </div>
+
+                        <!-- Message d'information -->
+                        <div class="bg-gray-50 p-4 rounded-lg text-sm text-gray-600">
+                            <p class="flex items-start gap-2">
+                                <svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span>Les champs marqués d'un <span class="text-red-500 font-semibold">*</span> sont obligatoires. Nous vous répondrons dans les plus brefs délais.</span>
+                            </p>
+                        </div>
+
+                        <!-- Bouton d'envoi -->
+                        <div class="flex justify-end">
+                            <button
+                                    type="submit"
+                                    id="submit-btn"
+                                    class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Message de confirmation (caché par défaut) -->
+                    <div id="success-message" class="hidden mt-6 bg-green-50 border-l-4 border-green-500 p-4 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-6 h-6 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-bold text-green-800 mb-1">Message envoyé avec succès !</h4>
+                                <p class="text-sm text-green-700">Nous avons bien reçu votre demande et vous répondrons dans les meilleurs délais.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== INFORMATIONS DE CONTACT ========== -->
+            <div class="space-y-6">
+
+                <!-- Coordonnées -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Coordonnées
+                    </h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">Adresse</h4>
+                            <p class="text-gray-600">
+                                Mairie de Mouthoumet<br>
+                                1 place de la Mairie<br>
+                                11330 Mouthoumet
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">Téléphone</h4>
+                            <a href="tel:0468700501" class="text-primary hover:underline font-semibold">
+                                04 68 70 05 01
+                            </a>
+                        </div>
+
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-1">Email</h4>
+                            <a href="mailto:mairie.mouthoumet@orange.fr" class="text-primary hover:underline font-semibold break-all">
+                                mairie.mouthoumet@orange.fr
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horaires -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold text-neutral-dark mb-6 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Horaires d'ouverture
+                    </h3>
+
+                    <div class="bg-white rounded-lg p-4 mb-4">
+                        <p class="text-center text-lg font-bold text-primary mb-2">
+                            Sur rendez-vous uniquement
+                        </p>
+                        <p class="text-center text-sm text-gray-600">
+                            Appelez le <span class="font-semibold text-neutral-dark">04 68 70 05 01</span>
+                        </p>
+                    </div>
+
+                    <div class="text-sm text-gray-600 bg-white rounded-lg p-4">
+                        <p class="flex items-start gap-2">
+                            <svg class="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Le secrétariat est situé à l'étage. Prendre l'escalier sur la gauche du bâtiment.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accès -->
+                <div class="bg-white rounded-2xl shadow-lg p-6 card-hover">
+                    <h3 class="text-xl font-bold text-neutral-dark mb-4 flex items-center gap-2">
+                        <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                        </svg>
+                        Comment venir ?
+                    </h3>
+
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <p class="flex items-start gap-2">
+                            <span class="font-semibold text-neutral-dark mt-0.5">🚗</span>
+                            <span><strong>En voiture :</strong> Depuis Carcassonne, prendre la D118 direction Quillan, puis D613.</span>
+                        </p>
+                        <p class="flex items-start gap-2">
+                            <span class="font-semibold text-neutral-dark mt-0.5">🚌</span>
+                            <span><strong>Transport à la demande :</strong> Service disponible. Renseignements en mairie.</span>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-neutral-dark text-gray-300">
+    <div class="container mx-auto px-4 py-12">
+        <div class="grid md:grid-cols-4 gap-8">
+            <!-- Colonne 1 : À propos -->
+            <div>
+                <h3 class="text-white font-bold text-lg mb-4">Mairie de Mouthoumet</h3>
+                <p class="text-sm leading-relaxed mb-4">
+                    Village au cœur des Hautes-Corbières, classé Natura 2000 et engagé dans une démarche écologique.
+                </p>
+                <div class="flex gap-3">
+                    <a href="https://www.facebook.com/p/Village-de-Mouthoumet-100069191920486/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-700 hover:bg-primary rounded-lg flex items-center justify-center transition" aria-label="Facebook">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Colonne 2 : Navigation -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Navigation</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-white transition">Accueil</a></li>
+                    <li><a href="vieLocale.html" class="hover:text-white transition">Vie locale</a></li>
+                    <li><a href="actualites.html" class="hover:text-white transition">Actualités</a></li>
+                    <li><a href="contact.html" class="hover:text-white transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Colonne 3 : Contact -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Contact</h4>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-start gap-2">
+                        <svg class="w-5 h-5 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        <span>1 place de la Mairie<br>11330 Mouthoumet</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <a href="mailto:mairie.mouthoumet@orange.fr" class="hover:text-white transition break-all">mairie.mouthoumet@orange.fr</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Colonne 4 : Horaires -->
+            <div>
+                <h4 class="text-white font-bold mb-4">Horaires</h4>
+                <p class="text-sm mb-2">Mairie ouverte sur rendez-vous</p>
+                <p class="text-sm text-primary font-semibold mb-4">📞 04 68 70 05 01</p>
+                <p class="text-xs text-gray-400">
+                    Le secrétariat est situé à l'étage. Prendre l'escalier sur la gauche du bâtiment.
+                </p>
+            </div>
+        </div>
+
+        <!-- Ligne séparation + Mentions légales -->
+        <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <p>© <span id="annee">2025</span> Mairie de Mouthoumet. Tous droits réservés.</p>
+            <div class="flex gap-6">
+                <a href="mentionsLegales.html" class="hover:text-white transition">Mentions légales</a>
+                <a href="politiqueDeConfidentialite.html" class="hover:text-white transition">Politique de confidentialité</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ========== BANNIÈRE COOKIES ========== -->
+<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-white shadow-2xl border-t-4 border-primary p-6 z-50 transform translate-y-full transition-transform duration-500">
+    <div class="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex-1">
+            <h3 class="font-bold text-neutral-dark mb-2">🍪 Gestion des cookies</h3>
+            <p class="text-sm text-gray-600">
+                Ce site utilise des cookies pour améliorer votre expérience de navigation.
+                <a href="politiqueDeConfidentialite.html" class="text-primary underline">En savoir plus</a>
+            </p>
+        </div>
+        <div class="flex gap-3">
+            <button id="cookie-accept" class="bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Accepter
+            </button>
+            <button id="cookie-refuse" class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-semibold hover:bg-gray-300 transition">
+                Refuser
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bouton retour en haut -->
+<a href="#" id="btnTop" class="fixed bottom-6 right-6 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-blue-700 transition-all opacity-0 pointer-events-none z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+    </svg>
+</a>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="assets/JS/scripts.js"></script>
+
+<script>
+    // ============================================
+    // VALIDATION FORMULAIRE DE CONTACT
+    // ============================================
+
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMessage = document.getElementById('success-message');
+
+    // Patterns de validation (expressions régulières)
+    const patterns = {
+        nom: /^[a-zA-ZÀ-ÿ\s\-']{2,50}$/,
+        prenom: /^[a-zA-ZÀ-ÿ\s\-']{2,50}$/,
+        email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        telephone: /^(?:(?:\+|00)33|0)\s*[1-9](?:[\s.-]*\d{2}){4}$/,
+        message: /^[^<>]{10,1000}$/
+    };
+
+    // Messages d'erreur personnalisés
+    const errorMessages = {
+        nom: 'Le nom doit contenir uniquement des lettres (2-50 caractères)',
+        prenom: 'Le prénom doit contenir uniquement des lettres (2-50 caractères)',
+        email: 'Veuillez saisir une adresse email valide',
+        telephone: 'Numéro de téléphone invalide (format français attendu)',
+        objet: 'Veuillez sélectionner un objet',
+        message: 'Le message doit contenir entre 10 et 1000 caractères (sans balises HTML)',
+        consent: 'Vous devez accepter le traitement de vos données personnelles'
+    };
+
+    // Fonction de validation d'un champ
+    function validateField(field) {
+        const fieldName = field.name;
+        const fieldValue = field.value.trim();
+        const isRequired = field.hasAttribute('required');
+        const errorElement = field.parentElement.parentElement.querySelector('.error-message');
+        const validationIcon = field.parentElement.querySelector('.validation-icon');
+
+        // Si le champ est vide
+        if (fieldValue === '') {
+            if (isRequired) {
+                showError(field, errorElement, validationIcon, errorMessages[fieldName]);
+                return false;
+            } else {
+                clearError(field, errorElement, validationIcon);
+                return true;
+            }
+        }
+
+        // Validation selon le type de champ
+        if (fieldName === 'objet') {
+            if (fieldValue === '') {
+                showError(field, errorElement, validationIcon, errorMessages[fieldName]);
+                return false;
+            }
+        } else if (patterns[fieldName]) {
+            if (!patterns[fieldName].test(fieldValue)) {
+                showError(field, errorElement, validationIcon, errorMessages[fieldName]);
+                return false;
+            }
+        }
+
+        // Validation checkbox consentement
+        if (field.type === 'checkbox' && isRequired && !field.checked) {
+            const checkboxError = field.parentElement.parentElement.querySelector('.error-message');
+            showError(field, checkboxError, null, errorMessages[fieldName]);
+            return false;
+        }
+
+        // Le champ est valide
+        clearError(field, errorElement, validationIcon);
+        return true;
+    }
+
+    // Afficher une erreur
+    function showError(field, errorElement, validationIcon, message) {
+        field.classList.add('border-red-500', 'focus:ring-red-500');
+        field.classList.remove('border-gray-300', 'focus:ring-primary');
+
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.classList.remove('hidden');
+        }
+
+        if (validationIcon) {
+            validationIcon.innerHTML = '<svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>';
+            validationIcon.classList.remove('hidden');
+        }
+    }
+
+    // Effacer une erreur
+    function clearError(field, errorElement, validationIcon) {
+        field.classList.remove('border-red-500', 'focus:ring-red-500');
+        field.classList.add('border-gray-300', 'focus:ring-primary');
+
+        if (errorElement) {
+            errorElement.classList.add('hidden');
+        }
+
+        if (validationIcon && field.value.trim() !== '') {
+            validationIcon.innerHTML = '<svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>';
+            validationIcon.classList.remove('hidden');
+        } else if (validationIcon) {
+            validationIcon.classList.add('hidden');
+        }
+    }
+
+    // Validation en temps réel sur tous les champs
+    const inputs = form.querySelectorAll('input:not([type="checkbox"]), textarea, select');
+    inputs.forEach(input => {
+        input.addEventListener('blur', () => validateField(input));
+        input.addEventListener('input', () => {
+            if (input.classList.contains('border-red-500')) {
+                validateField(input);
+            }
+        });
+    });
+
+    // Compteur de caractères pour le message
+    const messageField = document.getElementById('message');
+    const charCount = document.getElementById('charCount');
+
+    messageField.addEventListener('input', () => {
+        const length = messageField.value.length;
+        charCount.textContent = length;
+
+        if (length > 1000) {
+            charCount.classList.add('text-red-500');
+        } else {
+            charCount.classList.remove('text-red-500');
+        }
+    });
+
+    // Validation checkbox consentement
+    const consentCheckbox = document.getElementById('consent');
+    consentCheckbox.addEventListener('change', () => validateField(consentCheckbox));
+
+    // Validation complète du formulaire
+    function validateForm() {
+        let isValid = true;
+
+        // Valider tous les champs
+        inputs.forEach(input => {
+            if (!validateField(input)) {
+                isValid = false;
+            }
+        });
+
+        // Valider le consentement
+        if (!validateField(consentCheckbox)) {
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    // Soumission du formulaire
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (validateForm()) {
+            // Désactiver le bouton pendant l'envoi
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<svg class="animate-spin w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Envoi en cours...';
+
+            // Simulation d'envoi (pas de backend)
+            setTimeout(() => {
+                // Cacher le formulaire
+                form.classList.add('hidden');
+
+                // Afficher le message de succès
+                successMessage.classList.remove('hidden');
+
+                // Réactiver le bouton
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg> Envoyer le message';
+
+                // Scroll vers le message de succès
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Réinitialiser le formulaire après 5 secondes
+                setTimeout(() => {
+                    form.reset();
+                    form.classList.remove('hidden');
+                    successMessage.classList.add('hidden');
+                    charCount.textContent = '0';
+                }, 5000);
+            }, 1500);
+        } else {
+            // Scroll vers la première erreur
+            const firstError = form.querySelector('.border-red-500');
+            if (firstError) {
+                firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstError.focus();
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
