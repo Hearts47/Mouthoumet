@@ -9,14 +9,9 @@ Projet de première année de BTS SIO (projet transversal des blocs 1, 2 et 3), 
 - `mentionsLegales.html` et `politiqueDeConfidentialite.html` : les pages légales.
 - `assets/JS/scripts.js` : menu mobile, bannière de cookies (choix mémorisé dans le navigateur), année automatique, bouton de retour en haut de page.
 - `assets/StyleSheets/styles.css` : quelques styles complémentaires à Tailwind.
+- `assets/images/` : les photographies et le logo utilisés par les pages.
 - `assets/readme.md` : la documentation rédigée pendant le projet.
 - `Docs/` : le sujet de l'enseignant (`Sujet-Mouthoumet-enseignant.pdf`) et la grille d'analyse du site existant remplie pendant l'audit (`grille-analyse-site-actuel.ods`).
-
-## Ce qui n'est pas inclus
-
-- Les photographies et le logo du site (`assets/images/`) : ce sont des images de la commune, je ne les republie pas. Sans elles, les pages s'affichent avec des images manquantes.
-- Les mentions légales sont une maquette : le SIRET et d'autres informations sont à compléter par la mairie.
-- Le numéro de téléphone affiché sur les pages est le numéro public de la mairie.
 
 ## Voir les pages
 
